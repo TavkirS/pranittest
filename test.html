@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitti & Dhoop – Naturally Dried Fruits from the Village</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  :root {
+    --forest: #1e3a2f;
+    --forest-mid: #2d5240;
+    --leaf: #4a7c59;
+    --sage: #7aab8a;
+    --cream: #f5f0e8;
+    --beige: #ede4d3;
+    --sand: #d4c4a8;
+    --bark: #7a5c3a;
+    --earth: #5c3d20;
+    --gold: #c9a84c;
+    --gold-light: #e8c96d;
+    --gold-pale: #f5e6b8;
+    --text-dark: #2a1f14;
+    --text-mid: #4a3728;
+    --text-light: #7a6555;
+    --white: #fffdf9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── GRAIN TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .font-display { font-family: 'Playfair Display', serif; }
+  .font-serif { font-family: 'Crimson Pro', serif; }
+
+  /* ─── NAVBAR ─── */
+  #mainNav {
+    background: transparent;
+    transition: all 0.5s ease;
+    padding: 1.2rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+  }
+
+  #mainNav.scrolled {
+    background: rgba(30, 58, 47, 0.97);
+    backdrop-filter: blur(12px);
+    padding: 0.7rem 0;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+
+  .navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white) !important;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .brand-dot { color: var(--gold); }
+
+  .navbar-toggler {
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 6px;
+  }
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255%2c255%2c255%2c0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+
+  .nav-link {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85) !important;
+    transition: color 0.3s;
+    padding: 0.4rem 1rem !important;
+  }
+
+  .nav-link:hover { color: var(--gold-light) !important; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--forest) !important;
+    border-radius: 50px;
+    padding: 0.4rem 1.4rem !important;
+    font-weight: 600;
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover {
+    background: var(--gold-light);
+    color: var(--forest) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--forest);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(74,124,89,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(201,168,76,0.12) 0%, transparent 60%);
+  }
+
+  .hero-leaf {
+    position: absolute;
+    opacity: 0.05;
+    font-size: 28rem;
+    right: -4rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(-15deg);
+    color: var(--sage);
+    pointer-events: none;
+    animation: floatLeaf 8s ease-in-out infinite;
+  }
+
+  @keyframes floatLeaf {
+    0%, 100% { transform: translateY(-50%) rotate(-15deg); }
+    50% { transform: translateY(-52%) rotate(-12deg); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .btn-primary-gold {
+    background: var(--gold);
+    color: var(--forest);
+    border: none;
+    border-radius: 50px;
+    padding: 0.9rem 2.2rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.35s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+  }
+
+  .btn-primary-gold:hover {
+    background: var(--gold-light);
+    color: var(--forest);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(201,168,76,0.45);
+  }
+
+  .btn-outline-hero {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 50px;
+    padding: 0.9rem 2.2rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.35s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+  }
+
+  .btn-outline-hero:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.7);
+    color: var(--white);
+    transform: translateY(-3px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.3rem;
+  }
+
+  .hero-image-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-fruit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 420px;
+  }
+
+  .fruit-card-hero {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s;
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+
+  .fruit-card-hero:nth-child(2) { animation-delay: -2s; }
+  .fruit-card-hero:nth-child(3) { animation-delay: -4s; }
+  .fruit-card-hero:nth-child(4) { animation-delay: -1s; }
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .fruit-card-hero:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-12px) !important;
+  }
+
+  .fruit-emoji { font-size: 2.8rem; margin-bottom: 0.5rem; }
+
+  .fruit-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .fruit-price {
+    font-size: 0.78rem;
+    color: var(--gold-light);
+    margin-top: 0.3rem;
+    font-weight: 500;
+  }
+
+  /* ─── SECTION STYLES ─── */
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1.5px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+  }
+
+  .section-title.light { color: var(--white); }
+
+  .section-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.15rem;
+    color: var(--text-light);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ─── MARQUEE STRIP ─── */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 25s linear infinite;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--forest);
+  }
+
+  .marquee-sep { color: var(--forest); opacity: 0.5; font-size: 1.2rem; }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── TRUST BADGES ─── */
+  .trust-section {
+    background: var(--beige);
+    padding: 3.5rem 0;
+  }
+
+  .trust-card {
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .trust-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.4rem;
+    color: var(--gold);
+  }
+
+  .trust-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 0.3rem;
+  }
+
+  .trust-desc {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* ─── PRODUCTS ─── */
+  .products-section {
+    background: var(--cream);
+    padding: 6rem 0;
+  }
+
+  .product-card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(212, 196, 168, 0.5);
+    position: relative;
+    height: 100%;
+  }
+
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 60px rgba(30,58,47,0.15);
+    border-color: var(--gold);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--gold);
+    color: var(--forest);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 50px;
+    z-index: 2;
+  }
+
+  .product-img-wrap {
+    height: 200px;
+    background: var(--beige);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .product-card:hover .product-img-wrap {
+    background: var(--sand);
+  }
+
+  .product-body { padding: 1.5rem; }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-origin {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .product-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .benefit-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .benefit-tag {
+    background: rgba(74,124,89,0.1);
+    color: var(--leaf);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--beige);
+  }
+
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  .product-price span {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  .btn-order {
+    background: var(--forest);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-order:hover {
+    background: var(--gold);
+    color: var(--forest);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(201,168,76,0.35);
+  }
+
+  /* ─── STORY SECTION ─── */
+  .story-section {
+    background: var(--forest);
+    padding: 7rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(ellipse 60% 70% at 90% 50%, rgba(74,124,89,0.2) 0%, transparent 70%);
+  }
+
+  .story-image-block {
+    position: relative;
+  }
+
+  .story-main-img {
+    width: 100%;
+    height: 420px;
+    background: linear-gradient(135deg, var(--forest-mid), var(--leaf));
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-accent-card {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--gold);
+    border-radius: 18px;
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .story-accent-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1;
+  }
+
+  .story-accent-text {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--forest);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  .story-text { color: rgba(255,255,255,0.75); }
+
+  .story-step {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+    align-items: flex-start;
+  }
+
+  .story-step-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--gold-light);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .story-step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .story-step-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-section {
+    background: var(--beige);
+    padding: 6rem 0;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1px solid rgba(212,196,168,0.6);
+    height: 100%;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .testimonial-card:hover {
+    box-shadow: 0 15px 40px rgba(30,58,47,0.1);
+    transform: translateY(-5px);
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .testimonial-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--forest);
+  }
+
+  .author-loc {
+    font-size: 0.75rem;
+    color: var(--text-light);
+  }
+
+  .stars { color: var(--gold); font-size: 0.85rem; }
+
+  /* ─── FAQ ─── */
+  .faq-section {
+    background: var(--cream);
+    padding: 6rem 0;
+  }
+
+  .accordion-item {
+    background: var(--white) !important;
+    border: 1px solid rgba(212,196,168,0.5) !important;
+    border-radius: 16px !important;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+
+  .accordion-button {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--forest) !important;
+    background: var(--white) !important;
+    padding: 1.2rem 1.5rem;
+    box-shadow: none !important;
+  }
+
+  .accordion-button:not(.collapsed) {
+    color: var(--forest) !important;
+    background: var(--beige) !important;
+  }
+
+  .accordion-button::after {
+    filter: hue-rotate(80deg) brightness(0.5);
+  }
+
+  .accordion-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    padding: 0 1.5rem 1.2rem;
+  }
+
+  /* ─── ORDER FORM ─── */
+  .order-section {
+    background: var(--forest);
+    padding: 6rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .order-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(ellipse 60% 50% at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+
+  .order-card {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 3rem;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  }
+
+  .form-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-control, .form-select {
+    border: 1.5px solid var(--sand);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--cream);
+    transition: all 0.3s;
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: var(--leaf);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(74,124,89,0.12);
+    outline: none;
+  }
+
+  .whatsapp-btn {
+    background: #25D366;
+    color: var(--white);
+    border: none;
+    border-radius: 16px;
+    padding: 1rem 2rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    transition: all 0.35s;
+    width: 100%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    text-decoration: none;
+  }
+
+  .whatsapp-btn:hover {
+    background: #1da851;
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(37,211,102,0.4);
+  }
+
+  .order-info-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 2rem;
+    height: 100%;
+  }
+
+  .order-info-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    align-items: flex-start;
+  }
+
+  .order-info-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .order-info-title {
+    font-family: 'Jost', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+
+  .order-info-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.6);
+    padding: 4rem 0 2rem;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-tagline {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .social-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--forest);
+    transform: translateY(-3px);
+  }
+
+  .footer-heading {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links { list-style: none; padding: 0; }
+
+  .footer-links li { margin-bottom: 0.6rem; }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-divider {
+    border-color: rgba(255,255,255,0.08);
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  .footer-bottom {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ─── FLOATING WA BUTTON ─── */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.6rem;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(37,211,102,0.5);
+    z-index: 999;
+    transition: all 0.3s;
+    animation: waPulse 2.5s ease-in-out infinite;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.1);
+    color: white;
+    box-shadow: 0 12px 35px rgba(37,211,102,0.65);
+  }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 8px 25px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 8px 35px rgba(37,211,102,0.75), 0 0 0 10px rgba(37,211,102,0.1); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .hero-stats { gap: 1.5rem; }
+    .hero-fruit-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .fruit-emoji { font-size: 2rem; }
+    .story-accent-card { right: 0.5rem; bottom: -1rem; }
+    .order-card { padding: 1.8rem; }
+    .hero { padding-top: 5rem; }
+    .hero-title { font-size: 2.5rem; }
+  }
+
+  @media (max-width: 576px) {
+    .hero-stats { flex-wrap: wrap; gap: 1rem; }
+    .hero-stat-num { font-size: 1.5rem; }
+  }
+
+  /* ─── NAV COLLAPSE DARK ─── */
+  @media (max-width: 991px) {
+    .navbar-collapse {
+      background: rgba(30,58,47,0.98);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-top: 0.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── FLOATING WHATSAPP ─── -->
+<a href="https://wa.me/917744929395" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#">Mitti <span class="brand-dot">&</span> Dhoop</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="#story">Our Story</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link nav-cta" href="#order">Order Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-leaf"><i class="fas fa-leaf"></i></div>
+  <div class="container py-5 pt-lg-0">
+    <div class="row align-items-center min-vh-100 py-5">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="hero-badge">
+          <i class="fas fa-sun"></i> Sun-Dried · Zero Preservatives
+        </div>
+        <h1 class="hero-title">
+          Fruits Kissed<br>by the <em>Village Sun</em>
+        </h1>
+        <p class="hero-subtitle">
+          Grown on the hills of rural Maharashtra, dried the old way — under open skies, 
+          by the hands of farmers who've done it for generations. Pure. Honest. Nourishing.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#order" class="btn-primary-gold">
+            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+          </a>
+          <a href="#products" class="btn-outline-hero">
+            <i class="fas fa-seedling"></i> Explore Products
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">40+</div>
+            <div class="hero-stat-label">Village Families</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">8</div>
+            <div class="hero-stat-label">Dried Fruits</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">1200+</div>
+            <div class="hero-stat-label">Happy Customers</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-fruit-grid ms-lg-auto">
+          <div class="fruit-card-hero">
+            <div class="fruit-emoji">🍇</div>
+            <div class="fruit-name">Raisins</div>
+            <div class="fruit-price">₹280 / 250g</div>
+          </div>
+          <div class="fruit-card-hero">
+            <div class="fruit-emoji">🥭</div>
+            <div class="fruit-name">Dry Mango</div>
+            <div class="fruit-price">₹320 / 200g</div>
+          </div>
+          <div class="fruit-card-hero">
+            <div class="fruit-emoji">🍈</div>
+            <div class="fruit-name">Amla Candy</div>
+            <div class="fruit-price">₹220 / 250g</div>
+          </div>
+          <div class="fruit-card-hero">
+            <div class="fruit-emoji">🌺</div>
+            <div class="fruit-name">Kokum Dry</div>
+            <div class="fruit-price">₹180 / 100g</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">🌿 100% Natural <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">☀️ Sun Dried <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">🚫 No Preservatives <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">🌾 Farmer Direct <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">🏔️ Rural Maharashtra <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">💚 Chemical Free <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">📦 Pan India Delivery <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">🌿 100% Natural <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">☀️ Sun Dried <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">🚫 No Preservatives <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">🌾 Farmer Direct <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">🏔️ Rural Maharashtra <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">💚 Chemical Free <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">📦 Pan India Delivery <span class="marquee-sep">·</span></span>
+  </div>
+</div>
+
+<!-- ─── TRUST ─── -->
+<section class="trust-section">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-md-3 reveal">
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fas fa-sun"></i></div>
+          <div class="trust-title">Solar Dried</div>
+          <div class="trust-desc">Dried under direct sunlight. No ovens, no machines.</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal reveal-delay-1">
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fas fa-ban"></i></div>
+          <div class="trust-title">Zero Additives</div>
+          <div class="trust-desc">No colours, no sulphur, no artificial sweeteners.</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal reveal-delay-2">
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fas fa-hands-helping"></i></div>
+          <div class="trust-title">Farmer Direct</div>
+          <div class="trust-desc">You buy from the farm, not from a middleman shelf.</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 reveal reveal-delay-3">
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fas fa-truck"></i></div>
+          <div class="trust-title">Pan India Delivery</div>
+          <div class="trust-desc">Packed fresh, delivered across India in 3–5 days.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUCTS ─── -->
+<section id="products" class="products-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label justify-content-center">Our Harvest</div>
+      <h2 class="section-title mb-3">Nature's Finest, Preserved by Tradition</h2>
+      <p class="section-body mx-auto" style="max-width:560px;">
+        Each fruit is handpicked at peak ripeness and laid out to dry in our village — no chemicals, no shortcuts, just sun and patience.
+      </p>
+    </div>
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-sm-6 col-lg-4 reveal">
+        <div class="product-card">
+          <div class="product-badge">Bestseller</div>
+          <div class="product-img-wrap">🍇</div>
+          <div class="product-body">
+            <div class="product-origin">🏔️ Nashik Hills</div>
+            <div class="product-name">Seedless Raisins</div>
+            <div class="product-desc">Sweet and plump grapes dried slowly under the Nashik sun. Rich in iron and natural sugars.</div>
+            <div class="benefit-tags">
+              <span class="benefit-tag">Iron Rich</span>
+              <span class="benefit-tag">Energy Boost</span>
+              <span class="benefit-tag">No Sugar Added</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">₹280 <span>/ 250g</span></div>
+              <a href="#order" class="btn-order">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="col-sm-6 col-lg-4 reveal reveal-delay-1">
+        <div class="product-card">
+          <div class="product-img-wrap">🥭</div>
+          <div class="product-body">
+            <div class="product-origin">🌾 Ratnagiri Village</div>
+            <div class="product-name">Dried Alphonso Mango</div>
+            <div class="product-desc">Thin slices of Alphonso mango sun-dried to a sweet, tangy chew. A taste of summer all year.</div>
+            <div class="benefit-tags">
+              <span class="benefit-tag">Vitamin A</span>
+              <span class="benefit-tag">Antioxidants</span>
+              <span class="benefit-tag">Digestive Aid</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">₹320 <span>/ 200g</span></div>
+              <a href="#order" class="btn-order">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="col-sm-6 col-lg-4 reveal reveal-delay-2">
+        <div class="product-card">
+          <div class="product-badge">New</div>
+          <div class="product-img-wrap">🍈</div>
+          <div class="product-body">
+            <div class="product-origin">🌿 Satara Farms</div>
+            <div class="product-name">Amla Candy (Dry)</div>
+            <div class="product-desc">Indian gooseberry sun-dried with a touch of rock salt. A powerhouse of Vitamin C.</div>
+            <div class="benefit-tags">
+              <span class="benefit-tag">Vitamin C</span>
+              <span class="benefit-tag">Immunity</span>
+              <span class="benefit-tag">Hair Health</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">₹220 <span>/ 250g</span></div>
+              <a href="#order" class="btn-order">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="col-sm-6 col-lg-4 reveal">
+        <div class="product-card">
+          <div class="product-img-wrap">🌺</div>
+          <div class="product-body">
+            <div class="product-origin">🏡 Sindhudurg Coast</div>
+            <div class="product-name">Dried Kokum</div>
+            <div class="product-desc">Tart, deep-red kokum rinds dried naturally. Used in curries and cooling drinks. A coastal gem.</div>
+            <div class="benefit-tags">
+              <span class="benefit-tag">Gut Health</span>
+              <span class="benefit-tag">Cooling</span>
+              <span class="benefit-tag">Weight Mgmt</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">₹180 <span>/ 100g</span></div>
+              <a href="#order" class="btn-order">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="col-sm-6 col-lg-4 reveal reveal-delay-1">
+        <div class="product-card">
+          <div class="product-img-wrap">🍋</div>
+          <div class="product-body">
+            <div class="product-origin">🌱 Kolhapur Valley</div>
+            <div class="product-name">Dry Tamarind Slabs</div>
+            <div class="product-desc">Pulpy, naturally sour tamarind pressed into slabs and sun-dried. No added salt or preservatives.</div>
+            <div class="benefit-tags">
+              <span class="benefit-tag">Digestion</span>
+              <span class="benefit-tag">Liver Health</span>
+              <span class="benefit-tag">Iron</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">₹140 <span>/ 200g</span></div>
+              <a href="#order" class="btn-order">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="col-sm-6 col-lg-4 reveal reveal-delay-2">
+        <div class="product-card">
+          <div class="product-badge">Limited</div>
+          <div class="product-img-wrap">🍑</div>
+          <div class="product-body">
+            <div class="product-origin">🏔️ Pune District</div>
+            <div class="product-name">Dried Wild Berries</div>
+            <div class="product-desc">Hand-gathered forest berries dried on bamboo trays. Tiny but bursting with antioxidants.</div>
+            <div class="benefit-tags">
+              <span class="benefit-tag">Antioxidants</span>
+              <span class="benefit-tag">Heart Health</span>
+              <span class="benefit-tag">Anti-inflammatory</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">₹380 <span>/ 150g</span></div>
+              <a href="#order" class="btn-order">Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STORY ─── -->
+<section id="story" class="story-section">
+  <div class="story-bg"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal">
+        <div class="story-image-block">
+          <div class="story-main-img">🧑‍🌾</div>
+          <div class="story-accent-card">
+            <div class="story-accent-num">3rd</div>
+            <div class="story-accent-text">Generation<br>Farmers</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal reveal-delay-2">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title light mb-4">From Sunlit Fields to Your Doorstep</h2>
+        <p class="story-text mb-4" style="font-family:'Crimson Pro',serif; font-size:1.1rem; line-height:1.75; font-weight:300;">
+          In the hills of rural Maharashtra, when the harvest comes in, 
+          the whole village gets to work. Grandmothers spread bamboo mats, 
+          fruits are laid out row by row, and the sun does the rest. 
+          This is how it's always been done — and how we've chosen to keep doing it.
+        </p>
+
+        <div class="story-step">
+          <div class="story-step-num">1</div>
+          <div>
+            <div class="story-step-title">Handpicked at Peak Ripeness</div>
+            <div class="story-step-desc">Farmers select only mature, naturally ripe fruits, ensuring maximum flavour and nutrition.</div>
+          </div>
+        </div>
+        <div class="story-step">
+          <div class="story-step-num">2</div>
+          <div>
+            <div class="story-step-title">Washed in Well Water</div>
+            <div class="story-step-desc">Clean, chemical-free water from village wells. No industrial washing or wax coating.</div>
+          </div>
+        </div>
+        <div class="story-step">
+          <div class="story-step-num">3</div>
+          <div>
+            <div class="story-step-title">Sun-Dried on Bamboo Trays</div>
+            <div class="story-step-desc">5–12 days of open-air drying. Turned daily. Covered at night. No ovens, no shortcuts.</div>
+          </div>
+        </div>
+        <div class="story-step">
+          <div class="story-step-num">4</div>
+          <div>
+            <div class="story-step-title">Packed by Hand, Shipped to You</div>
+            <div class="story-step-desc">Sealed in food-grade pouches right from the village. Directly to your home.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials" class="testimonials-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label justify-content-center">Voices from Our Community</div>
+      <h2 class="section-title">What Our Customers Say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-text">
+            The Alphonso mango slices are absolutely incredible. I've tried many brands but nothing tastes this close to fresh fruit. My kids now prefer this over candy!
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div>
+              <div class="author-name">Priya Kulkarni</div>
+              <div class="author-loc">📍 Pune, Maharashtra</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-1">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-text">
+            Ordered the kokum and raisins together. The quality is unreal — you can actually taste the difference when there are no chemicals. Will reorder every month.
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨</div>
+            <div>
+              <div class="author-name">Rahul Deshmukh</div>
+              <div class="author-loc">📍 Mumbai, Maharashtra</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal reveal-delay-2">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-text">
+            As someone who works in nutrition, I always check for additives. Mitti & Dhoop is the cleanest product I've found. Love that it directly supports village farmers too.
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div>
+              <div class="author-name">Dr. Sneha Pawar</div>
+              <div class="author-loc">📍 Nashik, Maharashtra</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq" class="faq-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-5 reveal">
+          <div class="section-label justify-content-center">Got Questions?</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="accordion reveal" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                Are your products truly free of preservatives?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes, completely. We use no sulphur dioxide, no added sugar, no colouring agents, and no chemicals of any kind. The only things in our packets are the fruit itself — dried by the sun as nature intended.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                What is the shelf life of your dried fruits?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Properly stored in a cool, dry place, our dried fruits last 6–12 months. We recommend an airtight container. Raisins and tamarind last longer; wild berries and mango slices are best consumed within 6 months.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                Do you deliver across India?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes! We ship pan-India via trusted courier partners. Delivery typically takes 3–5 business days. We pack everything securely in tamper-proof, eco-friendly pouches.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                Can I place bulk or wholesale orders?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Absolutely! We offer special pricing for bulk orders above 5kg. Ideal for gift hampers, corporate gifting, health stores, and restaurants. Reach out via WhatsApp or the order form below and we'll customise a quote for you.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                How do I track my order?
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                After we dispatch your order, you'll receive a tracking number via WhatsApp. You can use this to track your shipment in real time. We process orders Monday to Saturday, and dispatch happens within 24 hours of confirmation.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                Is it safe to eat these for health conditions like diabetes?
+              </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Dried fruits are naturally higher in sugar due to concentration. We add no additional sugar, so our products are significantly healthier than commercial variants. However, we always recommend consulting your doctor if you have specific medical conditions before changing your diet.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ORDER FORM ─── -->
+<section id="order" class="order-section">
+  <div class="order-bg"></div>
+  <div class="container position-relative">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label justify-content-center" style="color:var(--gold-light)">Place Your Order</div>
+      <h2 class="section-title light mb-3">Order in 60 Seconds via WhatsApp</h2>
+      <p class="section-body" style="color:rgba(255,255,255,0.6); max-width:500px; margin:0 auto;">
+        Fill in your details below and you'll be redirected to WhatsApp with a ready-to-send order message.
+      </p>
+    </div>
+    <div class="row align-items-start g-5 justify-content-center">
+      <div class="col-lg-5 reveal">
+        <div class="order-info-card">
+          <div class="section-label mb-3" style="color:var(--gold-light)">Why WhatsApp?</div>
+          <div class="order-info-item">
+            <div class="order-info-icon"><i class="fas fa-bolt"></i></div>
+            <div>
+              <div class="order-info-title">Instant Confirmation</div>
+              <div class="order-info-desc">No checkout delays. We confirm your order within minutes, directly from the farm.</div>
+            </div>
+          </div>
+          <div class="order-info-item">
+            <div class="order-info-icon"><i class="fas fa-comment-dots"></i></div>
+            <div>
+              <div class="order-info-title">Personal Connection</div>
+              <div class="order-info-desc">Talk to a real farmer, not a bot. Customise your order, ask questions, get advice.</div>
+            </div>
+          </div>
+          <div class="order-info-item">
+            <div class="order-info-icon"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <div class="order-info-title">Safe & Transparent</div>
+              <div class="order-info-desc">Payment details shared only after confirmation. No surprise charges or hidden fees.</div>
+            </div>
+          </div>
+          <div class="order-info-item mb-0">
+            <div class="order-info-icon"><i class="fas fa-star"></i></div>
+            <div>
+              <div class="order-info-title">Loyalty Rewards</div>
+              <div class="order-info-desc">Regular customers get first access to seasonal products and exclusive discounts.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal reveal-delay-1">
+        <div class="order-card">
+          <h3 class="font-display mb-1" style="color:var(--forest); font-size:1.5rem; font-weight:700;">Send Us Your Order</h3>
+          <p style="color:var(--text-light); font-size:0.88rem; margin-bottom:1.8rem;">We'll reply on WhatsApp within 15 minutes</p>
+          <div id="orderForm">
+            <div class="mb-3">
+              <label class="form-label">Your Name *</label>
+              <input type="text" class="form-control" id="custName" placeholder="e.g. Priya Sharma" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" class="form-control" id="custPhone" placeholder="e.g. 9876543210" maxlength="10" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">City / Location *</label>
+              <input type="text" class="form-control" id="custCity" placeholder="e.g. Pune, Maharashtra" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Product Interest *</label>
+              <select class="form-select" id="custProduct" required>
+                <option value="">Select a product...</option>
+                <option>Seedless Raisins – ₹280/250g</option>
+                <option>Dried Alphonso Mango – ₹320/200g</option>
+                <option>Amla Candy (Dry) – ₹220/250g</option>
+                <option>Dried Kokum – ₹180/100g</option>
+                <option>Dry Tamarind Slabs – ₹140/200g</option>
+                <option>Dried Wild Berries – ₹380/150g</option>
+                <option>Mixed Variety Pack</option>
+                <option>Bulk / Wholesale Order</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Quantity</label>
+              <select class="form-select" id="custQty">
+                <option>1 pack</option>
+                <option>2 packs</option>
+                <option>3 packs</option>
+                <option>5 packs (Saver)</option>
+                <option>10+ packs (Bulk)</option>
+              </select>
+            </div>
+            <div id="formError" class="alert alert-danger d-none" style="border-radius:12px; font-size:0.85rem;"></div>
+            <button type="button" class="whatsapp-btn" onclick="sendToWhatsApp()">
+              <i class="fab fa-whatsapp" style="font-size:1.3rem;"></i>
+              Send Order on WhatsApp
+            </button>
+            <p class="text-center mt-3" style="font-size:0.75rem; color:var(--text-light);">
+              <i class="fas fa-lock me-1"></i> Your details are only shared with our farm team.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">Mitti & Dhoop</div>
+        <div class="footer-tagline">Straight from the village sun to your home.</div>
+        <p style="font-size:0.85rem; line-height:1.7; margin-bottom:1.5rem;">
+          A rural farmer initiative bringing naturally sun-dried fruits from the hills of Maharashtra — pure, honest, and full of life.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Explore</div>
+        <ul class="footer-links">
+          <li><a href="#products">Our Products</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#order">Order Now</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Products</div>
+        <ul class="footer-links">
+          <li><a href="#order">Raisins</a></li>
+          <li><a href="#order">Dry Mango</a></li>
+          <li><a href="#order">Amla Candy</a></li>
+          <li><a href="#order">Kokum</a></li>
+          <li><a href="#order">Wild Berries</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Get in Touch</div>
+        <div style="font-size:0.88rem; line-height:2;">
+          <div><i class="fab fa-whatsapp me-2" style="color:var(--gold);"></i> +91 98765 43210</div>
+          <div><i class="fas fa-envelope me-2" style="color:var(--gold);"></i> hello@mittidhoop.in</div>
+          <div><i class="fas fa-map-marker-alt me-2" style="color:var(--gold);"></i> Satara District, Maharashtra</div>
+          <div><i class="fas fa-clock me-2" style="color:var(--gold);"></i> Mon–Sat: 9am – 6pm</div>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 footer-bottom">
+      <span>© 2025 Mitti & Dhoop. All rights reserved.</span>
+      <span>Made with ❤️ for rural India · <a href="#" style="color:var(--gold); text-decoration:none;">Privacy</a> · <a href="#" style="color:var(--gold); text-decoration:none;">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS ─── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ─── NAVBAR SCROLL ───
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ─── SCROLL REVEAL ───
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ─── WHATSAPP REDIRECT ───
+  function sendToWhatsApp() {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const city = document.getElementById('custCity').value.trim();
+    const product = document.getElementById('custProduct').value;
+    const qty = document.getElementById('custQty').value;
+    const errorEl = document.getElementById('formError');
+
+    errorEl.classList.add('d-none');
+
+    if (!name || !phone || !city || !product) {
+      errorEl.textContent = 'Please fill in all required fields before proceeding.';
+      errorEl.classList.remove('d-none');
+      return;
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+      errorEl.textContent = 'Please enter a valid 10-digit phone number.';
+      errorEl.classList.remove('d-none');
+      return;
+    }
+
+    const msg = `🌿 *New Order — Mitti & Dhoop*\n\n` +
+                `👤 *Name:* ${name}\n` +
+                `📱 *Phone:* ${phone}\n` +
+                `📍 *City:* ${city}\n` +
+                `🛒 *Product:* ${product}\n` +
+                `📦 *Quantity:* ${qty}\n\n` +
+                `_Please confirm availability and share payment details. Thank you!_`;
+
+    const encoded = encodeURIComponent(msg);
+    const waNumber = '919876543210'; // Replace with actual number
+    window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
+  }
+
+  // ─── SMOOTH SCROLL FOR ANCHORS ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = document.getElementById('mainNav').offsetHeight + 16;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+        const nav = document.getElementById('navMenu');
+        if (nav.classList.contains('show')) {
+          bootstrap.Collapse.getInstance(nav)?.hide();
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
